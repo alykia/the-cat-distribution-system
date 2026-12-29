@@ -45,6 +45,7 @@ rarity arrives. **To add a cat** add a line to `species.ts` with a new two-lette
 | `node tools/play.mjs 390x844 p` | The whole loop, from the first box to the manor and a reload |
 | `node tools/menus.mjs` | Every kind of menu button, by its effect |
 | `node tools/built.mjs 390x844 b` | The build in a sub-folder and iframe, real time, real touches (run `npm run build` first) |
+| `node tools/live.mjs` | The published link: first cat, then a reload |
 | `node tools/scenes.mjs`, `tools/cost.mjs` | A full sanctuary: pictures, draw calls |
 | `node tools/reveals.mjs 390x844 r long balloon/giant` | Pictures of chosen finds |
 | `/tools/cats.html` on the dev server | Every species, mutation and accessory on one sheet |
