@@ -1,0 +1,5 @@
+node_modules
+dist
+shots
+# Sonniss GDC recordings: licensed for use inside the game, not as files in a repo. `npm run assets` copies it back.
+public/sounds/effects.aac

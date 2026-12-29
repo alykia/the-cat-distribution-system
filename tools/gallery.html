@@ -1,0 +1,14 @@
+<!doctype html><body style="margin:0;background:#dfeee0;font:12px sans-serif"><div id="g" style="display:flex;flex-wrap:wrap"></div>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+const files=new URLSearchParams(location.search).get('f').split(',');
+const r=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});r.setSize(170,150);r.toneMapping=THREE.NeutralToneMapping;
+for(const f of files){const g=await new GLTFLoader().loadAsync('/models/'+f+'.glb');
+for(const o of [...g.scene.children]){if(/^(tb_|shelf_|frame_|tile|start_pad|entrance|m_)/.test(o.name))continue;
+const s=new THREE.Scene();s.add(new THREE.HemisphereLight('#fff','#aa9',2));const l=new THREE.DirectionalLight('#fff',2);l.position.set(2,4,5);s.add(l);
+o.position.set(0,0,0);s.add(o);const b=new THREE.Box3().setFromObject(o),c=b.getCenter(new THREE.Vector3()),z=b.getSize(new THREE.Vector3());
+const cam=new THREE.PerspectiveCamera(30,170/150,.01,100);const d=z.length()*1.9;cam.position.set(c.x+d*.3,c.y+d*.5,c.z+d*.8);cam.lookAt(c);r.render(s,cam);
+const e=document.createElement('div');e.innerHTML=`<img src="${r.domElement.toDataURL()}"><br>${f.slice(0,9)}/${o.name}<br>${z.x.toFixed(2)} ${z.y.toFixed(2)} ${z.z.toFixed(2)}`;e.style.cssText='width:170px;text-align:center';document.getElementById('g').append(e)}}
+document.title='ready';
+</script>

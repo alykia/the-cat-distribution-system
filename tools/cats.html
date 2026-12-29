@@ -1,0 +1,18 @@
+<!doctype html><title>cats</title><body style="margin:0;background:#cfe8c8;font:800 13px sans-serif;width:1500px"><div id="g" style="display:grid;grid-template-columns:repeat(10,150px)"></div>
+<script type="module">
+// Contact sheet of every species, mutation and accessory: open /tools/cats.html on the dev server.
+import { loadKits } from '/src/view/assets.ts';
+import { catThumb, drawThumbs } from '/src/view/thumbs.ts';
+import { SPECIES } from '/src/data/species.ts';
+import { MUTATIONS, ACCESSORIES } from '/src/data/variations.ts';
+import { finishTime } from '/src/view/mutations.ts';
+finishTime.value = 1.3;
+await loadKits(() => {});
+const add = (c, t) => { const d = document.createElement('div'); d.style.textAlign = 'center'; const i = catThumb({ size: 'normal', mutation: null, accessory: null, ...c }); i.style.width = '146px'; d.append(i, document.createElement('br'), t); g.append(d); };
+for (const s of SPECIES) add({ species: s.id, color: s.colors[0] }, s.name + ' / ' + s.rarity);
+for (const m of MUTATIONS) add({ species: 'moggy', color: 'orange', mutation: m.id }, m.name);
+for (const m of MUTATIONS) add({ species: 'boo', color: 'white', mutation: m.id }, m.name + ' boo');
+for (const a of ACCESSORIES) add({ species: 'moggy', color: 'grey', accessory: a.id }, a.name);
+for (let i = 0; i < 100; i++) { drawThumbs(3); await new Promise((r) => setTimeout(r, 5)); }
+document.title = 'ready';
+</script>
